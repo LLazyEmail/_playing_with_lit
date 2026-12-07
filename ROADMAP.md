@@ -6,7 +6,7 @@ This roadmap focuses on making small template changes safe as the catalog grows.
 
 Create one manifest for registered templates and campaigns. It owns each renderable ID, its registered template ID, registration module, default output, and optional campaign payload. The registration entry point and CLI catalog consume it instead of maintaining parallel lists.
 
-## Phase 2 — Template scaffold
+## Phase 2 — Template scaffold — implemented, pending CI verification
 
 Add a command that creates a template composer, sections, validator, sample payload, registration module, manifest entry, and baseline tests from the approved Zurb structure.
 

@@ -64,6 +64,7 @@ npm run render:mysterium:minify
 npm run render:flat-file-7:minify
 npm run render:template:minify
 npm run render:mailchimp:minify
+npm run create:template -- --name <kebab-case-id> # scaffold and register a new template
 ```
 
 ### Code quality
