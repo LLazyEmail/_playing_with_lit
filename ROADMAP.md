@@ -6,9 +6,26 @@ This roadmap focuses on making small template changes safe as the catalog grows.
 
 Create one manifest for registered templates and campaigns. It owns each renderable ID, its registered template ID, registration module, default output, and optional campaign payload. The registration entry point and CLI catalog consume it instead of maintaining parallel lists.
 
-## Phase 2 — Template scaffold — implemented, pending CI verification
+## Phase 2 — Template scaffold through `markup-generator`
 
-Add a command that creates a template composer, sections, validator, sample payload, registration module, manifest entry, and baseline tests from the approved Zurb structure.
+Template scaffolding belongs to `markup-generator`, which owns directory
+creation, UTF-8 writes, overwrite protection, and typed write errors. This
+repository must provide only a declarative scaffold specification based on the
+Zurb contract:
+
+- Template ID and display name.
+- Relative artifacts: composer, `types.ts`, `constants.ts`, renderer,
+  registration module, one body section and its colocated test.
+- Validator and sample-payload artifacts.
+- One project-specific manifest entry and rendering-test fixture.
+
+The required module integration is an official scaffold API that accepts the
+artifact specification and returns the written paths (or a typed conflict).
+Once that API is released, this repository will call it from a thin command
+adapter; it will not import `node:fs`, implement `mkdir`/`writeFile`, or
+duplicate overwrite handling. The existing `writeGeneratedEmail` API remains
+the output path for rendered HTML, not a substitute for scaffolding source
+files.
 
 ## Phase 3 — Fast verification
 
