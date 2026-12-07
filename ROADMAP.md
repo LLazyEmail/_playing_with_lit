@@ -27,9 +27,11 @@ duplicate overwrite handling. The existing `writeGeneratedEmail` API remains
 the output path for rendered HTML, not a substitute for scaffolding source
 files.
 
-## Phase 3 — Fast verification
+## Phase 3 — Fast verification — implemented, pending CI verification
 
-Provide a targeted verification command for one template, while retaining `npm run preflight` as the full CI-equivalent check before merging.
+`npm run verify:template -- --template <id>` validates a manifest target, runs
+lint, runs that template's tests when present, and renders its default output.
+`npm run preflight` remains the full CI-equivalent gate before merging.
 
 ## Phase 4 — Coverage audit
 

@@ -66,6 +66,16 @@ npm run render:template:minify
 npm run render:mailchimp:minify
 ```
 
+For a fast, template-focused check during development:
+
+```bash
+npm run verify:template -- --template hackernoon
+```
+
+It validates the target ID, runs lint, runs that template's colocated tests when
+present, and renders its default output. Use `npm run preflight` before merging
+to run the full CI-equivalent suite.
+
 ### Code quality
 
 ```bash
