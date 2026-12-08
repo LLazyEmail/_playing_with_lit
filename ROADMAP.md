@@ -33,9 +33,14 @@ files.
 lint, runs that template's tests when present, and renders its default output.
 `npm run preflight` remains the full CI-equivalent gate before merging.
 
-## Phase 4 — Coverage audit
+## Phase 4 — Coverage audit — implemented, pending CI verification
 
-Bring every registered template to the same baseline: validator, sample payload, section tests, rendering snapshot, reference record, and render target. Complete the remaining `shirt5` content first.
+The manifest coverage suite now verifies every template and campaign can resolve
+its default payload, validate it, and render marker-free HTML. The remaining
+coverage work is incremental: promote local validators to dedicated Zod
+validators, add section tests where they are absent, and add full snapshots for
+templates beyond the original three. `shirt5`'s final image blocks remain
+blocked on recovering the truncated source HTML rather than guessing content.
 
 ## Phase 5 — Documentation and compatibility
 
