@@ -42,9 +42,12 @@ validators, add section tests where they are absent, and add full snapshots for
 templates beyond the original three. `shirt5`'s final image blocks remain
 blocked on recovering the truncated source HTML rather than guessing content.
 
-## Phase 5 — Documentation and compatibility
+## Phase 5 — Documentation and compatibility — implemented, pending CI verification
 
-Generate or maintain the supported-template table from the manifest. Keep existing `render:<name>` aliases until consumers have moved to `npm run render -- --template <id>`.
+The README lists every manifest target and its default output. A documentation
+test prevents new manifest entries from being omitted. Use
+`npm run render:target -- --template <id>` as the canonical catalog command;
+existing `render:<name>` aliases remain supported.
 
 ## Phase 6 — Change guardrails
 

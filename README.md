@@ -20,14 +20,26 @@ A **template** is a composer under `src/templates/` (Hacker Noon, No More To-Go,
 
 A **campaign** is a data fixture + render script that reuses an existing template. Mysterium and `flat_file_7` are Hacker Noon *campaigns*, not extra templates. There is no `src/templates/mysterium/` folder on purpose.
 
-| Kind | Name | Source HTML | Data | Render |
-|---|---|---|---|---|
-| Template | Hacker Noon | `reference/hackernoon.html` | `scripts/samples/hackernoon/hackernoon-data.ts` | `npm run render:hackernoon` |
-| Campaign | Mysterium | `reference/mysterium_1.html` | `scripts/samples/hackernoon/mysterium-data.ts` | `npm run render:mysterium` |
-| Campaign | Test automation (`flat_file_7`) | `reference/flat_file_7.html` | `scripts/samples/hackernoon/flat-file-7-data.ts` | `npm run render:flat-file-7` |
-| Template | No More To-Go | `reference/nomoretogo.html` | `scripts/samples/nomoretogo/nomoretogo-data.ts` | `npm run render:template` |
-| Template | Mailchimp | `reference/email-template-mailchimp (1).html` | `scripts/samples/mailchimp/mailchimp-data.ts` | `npm run render:mailchimp` |
-| Template | Google Store | `sandbox/google.html` | `scripts/samples/google/google-data.ts` | `npm run render:google` |
+| Target | Kind | Registered template | Default output |
+|---|---|---|---|
+| `hackernoon` | Template | `hackernoon` | `generated/hackernoon-email.html` |
+| `mysterium` | Campaign | `hackernoon` | `generated/mysterium-email.html` |
+| `flat-file-7` | Campaign | `hackernoon` | `generated/flat-file-7-email.html` |
+| `nomoretogo` | Template | `nomoretogo` | `generated/nomoretogo-email.html` |
+| `mailchimp` | Template | `mailchimp` | `generated/mailchimp-email.html` |
+| `zurb` | Template | `zurb` | `generated/zurb-email.html` |
+| `google` | Template | `google` | `generated/google-email.html` |
+| `shirt1` | Template | `shirt1` | `generated/shirt1-email.html` |
+| `shirt2` | Template | `shirt2` | `generated/shirt2-email.html` |
+| `shirt3` | Template | `shirt3` | `generated/shirt3-email.html` |
+| `shirt4` | Template | `shirt4` | `generated/shirt4-email.html` |
+| `shirt5` | Template | `shirt5` | `generated/shirt5-email.html` |
+| `lottie` | Template | `lottie` | `generated/lottie-email.html` |
+| `claude` | Template | `claude` | `generated/claude-email.html` |
+| `good-news` | Template | `good-news` | `generated/good-news-email.html` |
+
+The canonical catalog command is `npm run render:target -- --template <id>`.
+Existing `render:<name>` aliases remain available for compatibility.
 
 Original HTML lives under [`reference/`](reference/). See that folder’s README.
 
@@ -52,7 +64,8 @@ Original HTML lives under [`reference/`](reference/). See that folder’s README
 ```bash
 npm install
 npm test                   # Vitest unit + snapshot tests
-npm run render             # builds TypeScript then renders all templates to dist/
+npm run render             # builds TypeScript then renders the legacy example set to dist/
+npm run render:target -- --template zurb # render any catalog target
 npm run render:hackernoon  # Hacker Noon DevOps issue, readable debug HTML
 npm run render:mysterium   # Hacker Noon campaign (VPN issue)
 npm run render:flat-file-7 # Hacker Noon campaign (test automation issue)
