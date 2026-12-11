@@ -14,6 +14,15 @@ Platform layers added around the templates (tests, shared blocks, Zod validation
 - **Part/slot runtime + email shell**: use `@llazyemail/template-runtime-display` (which depends on `@llazyemail/render-template`). Parts must return strings. Lit `TemplateResult`s stay behind the local adapter in `src/email-renderer/` (`renderEmailBody` + `stripLitMarkers`). Do not put Lit objects into runtime parts — that causes errors.
 - Local Lit templates, validators, styles, and the thin Lit-to-string adapter remain here.
 
+### Package versions
+
+| Package | Range in `package.json` | Resolved in `package-lock.json` |
+| --- | --- | --- |
+| `@llazyemail/generate-template` | `^1.9.0` | 1.9.0 |
+| `@llazyemail/template-runtime-display` | `^1.0.1` (from PR #199) | 1.2.1 |
+
+Both come from GitHub Packages, so installing needs a token with `read:packages` (`GITHUB_TOKEN` in CI, see `.npmrc`). Refreshing the lockfile to a newer patch (for example generate-template 1.9.1) needs that token too; Renovate's lock-file maintenance PRs do it in CI.
+
 ### Templates vs campaigns
 
 A **template** is a composer under `src/templates/` (Hacker Noon, No More To-Go, Mailchimp, Zurb, Google Store, generic newsletter). Folder count is the template count.
