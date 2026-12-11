@@ -59,6 +59,16 @@ Original HTML lives under [`reference/`](reference/). See that folder’s README
 | Minify | Optional (`EMAIL_MINIFY=1` / `*:minify` scripts); debug output stays readable |
 | Asset hosts | `getAssetBaseUrl()` + `EMAIL_ENV` / `EMAIL_ASSET_BASE_*` |
 
+## Gallery data (`gallery-data` branch)
+
+Every push to `main` renders all templates in the manifest (`src/templates/template-manifest.ts`) and publishes the HTML plus a `manifest.json` to the **`gallery-data`** branch. The template gallery ([LLazyEmail/free-email-templates-to-try](https://github.com/LLazyEmail/free-email-templates-to-try)) reads from there.
+
+- Workflow: `.github/workflows/publish-gallery-data.yml`. It uses `GITHUB_TOKEN` with `contents: write` for the publish job only; it creates no tags or releases and never pushes to `main`.
+- Pull requests run the same render as a dry run and upload it as the `gallery-data` artifact, without publishing.
+- Run it locally: `npm run build && node dist/scripts/render-gallery.js generated/gallery`.
+- `manifest.json` fields: `id`, `templateId`, `title`, `file`, `sizeBytes` per template. It has no timestamp, so unchanged templates produce no new commit.
+- Raw URLs: `https://raw.githubusercontent.com/LLazyEmail/_playing_with_lit/gallery-data/manifest.json` and `.../gallery-data/<id>.html`.
+
 ## Getting started
 
 ```bash
