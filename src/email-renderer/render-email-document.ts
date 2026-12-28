@@ -43,7 +43,8 @@ export function stripLitMarkers(html: string): string {
   return html
     .replace(/<!--lit-part[^>]*-->/g, '')
     .replace(/<!--\/lit-part-->/g, '')
-    .replace(/<!--lit-node[^>]*-->/g, '');
+    .replace(/<!--lit-node[^>]*-->/g, '')
+    .replaceAll('<?>', '');
 }
 
 /**
